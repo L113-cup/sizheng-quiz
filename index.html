@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f0e7" />
+    <title>思政背题 · 习近平新时代中国特色社会主义思想</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true">思</div>
+          <div>
+            <p class="eyebrow">学习进度台</p>
+            <h1>思政背题</h1>
+          </div>
+        </div>
+        <div class="topbar-meta">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="headerProgress">准备开始</span>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <aside class="sidebar" aria-label="学习导航">
+          <section class="progress-card">
+            <div class="progress-card-heading">
+              <div>
+                <p class="eyebrow">总进度</p>
+                <strong id="progressCount">0 / 180</strong>
+              </div>
+              <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-track" aria-hidden="true"><span id="progressBar"></span></div>
+            <p class="progress-note" id="progressNote">按题库顺序开始复习</p>
+          </section>
+
+          <nav class="nav-section">
+            <div class="nav-section-title">复习方式</div>
+            <button class="mode-button active" id="normalModeButton" type="button">
+              <span class="mode-symbol">顺</span>
+              <span>按顺序背题</span>
+              <span class="mode-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="mode-button" id="reviewModeButton" type="button">
+              <span class="mode-symbol">错</span>
+              <span>错题重练</span>
+              <span class="mode-count" id="wrongCount">0</span>
+            </button>
+          </nav>
+
+          <nav class="chapter-nav" aria-label="章节列表">
+            <div class="nav-section-title">题库章节</div>
+            <div id="chapterList"></div>
+          </nav>
+
+          <button class="reset-button" id="resetButton" type="button">清除本机进度</button>
+        </aside>
+
+        <main class="main-content" id="mainContent">
+          <div class="content-heading">
+            <div>
+              <p class="breadcrumb" id="breadcrumb">导论 · 第 1 题</p>
+              <p class="content-kicker" id="contentKicker">按题库顺序</p>
+            </div>
+            <div class="question-index" id="questionIndex">01 / 180</div>
+          </div>
+
+          <section class="question-panel" id="questionPanel" aria-live="polite">
+            <div class="question-panel-header">
+              <span class="question-tag">单选题</span>
+              <span class="question-status" id="questionStatus">待作答</span>
+            </div>
+            <h2 id="questionPrompt"></h2>
+            <div class="options-list" id="optionsList"></div>
+            <div class="answer-feedback" id="answerFeedback" hidden></div>
+            <div class="question-actions" id="questionActions"></div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="question-bank.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

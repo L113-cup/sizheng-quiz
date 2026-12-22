@@ -126,12 +126,28 @@
       const chapterQuestions = questionsByChapter.get(chapter) || [];
       const completed = getChapterCompletedCount(chapter);
       const current = currentChapter === chapter;
-      return `<div class="chapter-row ${current ? "current" : ""} ${completed === chapterQuestions.length ? "done" : ""}">
+      return `<button type="button" class="chapter-row ${current ? "current" : ""} ${completed === chapterQuestions.length ? "done" : ""}" data-chapter="${chapter}" ${current ? 'aria-current="step"' : ""}>
         <span class="chapter-marker" aria-hidden="true"></span>
         <span class="chapter-name">${chapterLabel(chapter)}</span>
         <span class="chapter-progress">${completed}/${chapterQuestions.length}</span>
-      </div>`;
+      </button>`;
     }).join("");
+    elements.chapterList.querySelectorAll("[data-chapter]").forEach((button) => {
+      button.addEventListener("click", () => jumpToChapter(button.dataset.chapter));
+    });
+  }
+
+  function jumpToChapter(chapter) {
+    const chapterQuestions = questionsByChapter.get(chapter) || [];
+    if (!chapterQuestions.length) return;
+    state.mode = "normal";
+    state.screen = "question";
+    state.resultChapter = null;
+    state.normalIndex = chapterQuestions[0].globalIndex;
+    saveState();
+    renderQuestion();
+    const mainContent = document.getElementById("mainContent");
+    window.scrollTo({ top: Math.max(mainContent.getBoundingClientRect().top + window.scrollY - 20, 0), behavior: "smooth" });
   }
 
   function ensureQuestionPanel() {

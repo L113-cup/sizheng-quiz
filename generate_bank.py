@@ -27,6 +27,8 @@ def parse_questions(paragraphs):
     current = None
     questions = []
     for paragraph in paragraphs:
+        if not paragraph:
+            continue
         if chapter and paragraph.startswith("附录A"):
             break
         if SECTION_RE.match(paragraph):
@@ -54,6 +56,13 @@ def parse_questions(paragraphs):
                 raise ValueError(f"Expected 4 options for {current['chapter']} {current['number']}")
             questions.append(current)
             current = None
+            continue
+        if current:
+            # Word may split the prompt or an option into several paragraphs.
+            if current["options"]:
+                current["options"][-1]["text"] += "\n" + paragraph
+            else:
+                current["prompt"] += "\n" + paragraph
     if current:
         raise ValueError("Last question has no answer")
     return questions

@@ -436,6 +436,7 @@ button:focus-visible {
   line-height: 1.6;
   letter-spacing: 0.01em;
   text-wrap: pretty;
+  white-space: pre-line;
 }
 
 .options-list {
@@ -490,6 +491,7 @@ button:focus-visible {
   font-size: 15px;
   line-height: 1.65;
   text-wrap: pretty;
+  white-space: pre-line;
 }
 
 .option-button.selected {
